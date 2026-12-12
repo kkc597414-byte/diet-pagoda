@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中国居民膳食宝塔 · 每日达标标尺</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#F7F3EA; --ink:#2A2723; --sub:#6E675C; --line:#DCD4C2;
+    --grey:#DED9CD; --track:#EDE7D9;
+    --grain:#C0862A; --veg:#5C8A48; --meat:#AF4436; --milk:#BE9E66; --oil:#6A5243;
+    --pink0:#F6C9C2; --pink1:#BE3A2C;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1260px;margin:0 auto;padding:44px 40px 56px}
+  header{border-bottom:1px solid var(--line);padding-bottom:22px}
+  h1{
+    font-family:"Noto Serif SC",Songti SC,serif;font-weight:900;
+    font-size:clamp(26px,3.4vw,42px);letter-spacing:.02em;margin:0;
+  }
+  .kicker{
+    font-family:"Noto Serif SC",serif;font-size:15px;color:var(--sub);
+    letter-spacing:.22em;margin:10px 0 0;
+  }
+  .quote{
+    font-family:"Noto Serif SC",serif;font-size:15.5px;line-height:1.9;
+    margin:16px 0 0;color:#3D3831;
+  }
+  .quote span{color:var(--sub);font-size:13.5px}
+  .lead{font-size:13.6px;line-height:2;color:#4A443B;margin:12px 0 0;max-width:1120px}
+  main{display:grid;grid-template-columns:0.82fr 1.18fr;gap:46px;margin-top:34px}
+  h2{
+    font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;
+    margin:0 0 16px;letter-spacing:.04em;
+  }
+  h2 b{font-weight:700;margin-right:8px}
+  svg{width:100%;height:auto;display:block;overflow:visible}
+  .tw{cursor:pointer;transition:opacity .18s ease}
+  .tw polygon{transition:filter .18s ease}
+  .tw:hover polygon{filter:brightness(1.05)}
+  .note{font-size:12px;color:var(--sub);margin:10px 0 0;letter-spacing:.02em}
+  .grid-head{
+    display:grid;grid-template-columns:104px 1fr 116px;gap:12px;
+    font-size:11.5px;color:var(--sub);letter-spacing:.14em;
+    border-bottom:1px solid var(--line);padding-bottom:8px;
+  }
+  #rows{margin-top:6px}
+  .row{
+    display:grid;grid-template-columns:104px 1fr 116px;gap:12px;align-items:center;
+    padding:7px 6px;border-radius:6px;cursor:pointer;
+    transition:background .18s ease,opacity .18s ease;
+  }
+  .rname{font-size:14px;font-weight:500;letter-spacing:.02em}
+  .track{
+    position:relative;display:flex;align-items:stretch;height:22px;
+    background:var(--track);border-radius:3px;overflow:hidden;
+  }
+  .seg{display:block;height:100%;flex:0 0 auto}
+  .seg.low{background:var(--grey)}
+  .seg.over{background:linear-gradient(90deg,var(--pink0),var(--pink1))}
+  .rval{font-size:12.5px;color:#4A443B;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  #axis{display:grid;grid-template-columns:104px 1fr 116px;gap:12px;margin-top:4px}
+  .axline{position:relative;height:34px;border-top:1px solid #C9C0AC}
+  .tk{position:absolute;top:0;width:0;font-size:11px;color:var(--sub)}
+  .tk::before{
+    content:"";position:absolute;left:0;top:-1px;width:1px;height:6px;background:#C9C0AC;
+  }
+  .tk span{display:inline-block;padding-top:8px;transform:translateX(-50%)}
+  .axunit{
+    position:absolute;right:-42px;bottom:4px;font-size:11px;color:var(--sub);
+  }
+  .legend{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:24px;font-size:12.5px;color:#4A443B}
+  .lg{display:flex;align-items:center;gap:8px}
+  .sw{width:20px;height:10px;border-radius:2px;display:block}
+  footer{
+    margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:11.5px;line-height:1.9;color:var(--sub);
+  }
+  /* 联动高亮 */
+  body[data-active] .row,body[data-active] .tw{opacity:.34}
+  body[data-active] .row.hl,body[data-active] .tw.hl{opacity:1}
+  body[data-active] .row.hl{background:#fff;box-shadow:0 0 0 1px #E7DFCD}
+  /* 悬停提示 */
+  #tip{
+    position:fixed;z-index:99;pointer-events:none;opacity:0;
+    transform:translateY(6px);transition:opacity .14s ease,transform .14s ease;
+    background:#FFFDF8;border:1px solid #DCD4C2;border-radius:9px;
+    box-shadow:0 10px 28px rgba(60,50,30,.14);
+    padding:12px 14px;width:238px;
+  }
+  #tip.on{opacity:1;transform:translateY(0)}
+  #tip .t1{
+    font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;margin-bottom:8px;
+    display:flex;align-items:baseline;gap:8px;
+  }
+  #tip .t1 em{font-style:normal;font-size:10.5px;color:var(--sub);font-weight:400;letter-spacing:.1em}
+  #tip .kv{font-size:12.5px;line-height:1.7;color:#3D3831}
+  #tip .kv div{
+    display:flex;justify-content:space-between;gap:10px;
+    padding:3px 0;border-bottom:1px dotted #E4DCC9;
+  }
+  #tip .kv div:last-child{border-bottom:0}
+  #tip .kv b{font-weight:500}
+  #tip .kv i{font-style:normal;color:#6E675C;font-variant-numeric:tabular-nums}
+  #tip .tt{
+    font-size:11px;line-height:1.75;color:var(--sub);margin-top:8px;
+    padding-top:8px;border-top:1px solid #EDE5D4;
+  }
+  @media (max-width:900px){
+    .wrap{padding:28px 20px 40px}
+    main{grid-template-columns:1fr;gap:32px}
+    .grid-head,.row,#axis{grid-template-columns:84px 1fr 100px;gap:8px}
+    .rname{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>中国居民膳食宝塔 · 每日达标标尺</h1>
+    <p class="kicker">《四味中国》·「养」章</p>
+    <p class="quote">“五谷为养，五果为助，五畜为益，五菜为充。”<span>——《黄帝内经·素问·脏气法时论》</span></p>
+    <p class="lead">左图看结构：五层由下而上收窄，越靠上越该少吃；右图看克数：同一套标准摊平成标尺，色段即每日推荐区间，灰色为吃不够，粉到红渐变为吃过头。悬停或点选任一色块，两图同步高亮同一类食物。</p>
+  </header>
+
+  <main>
+    <section>
+      <h2><b>①</b>结构</h2>
+      <svg id="tower" viewBox="0 0 400 540" aria-label="中国居民膳食宝塔五层结构">
+        <g class="tw" data-layer="grain">
+          <polygon points="15,500 385,500 350,390 50,390" fill="#C0862A"/>
+          <text x="200" y="447" text-anchor="middle" fill="#FFF7E8" font-family="Noto Serif SC,serif" font-size="17" font-weight="700">① 谷薯类</text>
+          <text x="200" y="469" text-anchor="middle" fill="#FFF7E8" font-size="12">谷 200~300 g　薯 50~100 g</text>
+        </g>
+        <g class="tw" data-layer="veg">
+          <polygon points="50,390 350,390 315,280 85,280" fill="#5C8A48"/>
+          <text x="200" y="337" text-anchor="middle" fill="#F3F8EE" font-family="Noto Serif SC,serif" font-size="17" font-weight="700">② 蔬菜水果</text>
+          <text x="200" y="359" text-anchor="middle" fill="#F3F8EE" font-size="12">菜 300~500 g　果 200~350 g</text>
+        </g>
+        <g class="tw" data-layer="meat">
+          <polygon points="85,280 315,280 280,185 120,185" fill="#AF4436"/>
+          <text x="200" y="232" text-anchor="middle" fill="#FDF0ED" font-family="Noto Serif SC,serif" font-size="16" font-weight="700">③ 动物性食物</text>
+          <text x="200" y="253" text-anchor="middle" fill="#FDF0ED" font-size="11.5">合计 120~200 g（禽畜水产蛋）</text>
+        </g>
+        <g class="tw" data-layer="milk">
+          <polygon points="120,185 280,185 245,118 155,118" fill="#BE9E66"/>
+          <text x="200" y="140" text-anchor="middle" fill="#FFFBF2" font-family="Noto Serif SC,serif" font-size="14" font-weight="700">④ 奶类·豆坚果</text>
+          <text x="200" y="158" text-anchor="middle" fill="#FFFBF2" font-size="10.5">奶 300~500 g</text>
+          <text x="200" y="174" text-anchor="middle" fill="#FFFBF2" font-size="10">大豆坚果 25~35 g</text>
+        </g>
+        <g class="tw" data-layer="oil">
+          <polygon points="155,118 245,118 232,34 168,34" fill="#6A5243"/>
+          <text x="200" y="62" text-anchor="middle" fill="#F7F1EA" font-family="Noto Serif SC,serif" font-size="11.5" font-weight="700">⑤ 油·盐</text>
+          <text x="200" y="80" text-anchor="middle" fill="#F7F1EA" font-size="9">油 25~30 g</text>
+          <text x="200" y="94" text-anchor="middle" fill="#F7F1EA" font-size="9">盐 &lt; 5 g</text>
+        </g>
+      </svg>
+      <p class="note">塔基 = 一天吃的最多　塔尖 = 一天吃的最少　｜　悬停任一层看类别与标准量</p>
+    </section>
+
+    <section>
+      <h2><b>②</b>克数</h2>
+      <div class="grid-head"><span>食物</span><span>每日推荐区间</span><span>标准量</span></div>
+      <div id="rows"></div>
+      <div id="axis"><span></span><div class="axline" id="axline"></div><span></span></div>
+      <div class="legend">
+        <span class="lg"><i class="sw" style="background:#C0862A"></i><span>① 谷薯类</span></span>
+        <span class="lg"><i class="sw" style="background:#5C8A48"></i><span>② 蔬菜水果</span></span>
+        <span class="lg"><i class="sw" style="background:#AF4436"></i><span>③ 动物性食物</span></span>
+        <span class="lg"><i class="sw" style="background:#BE9E66"></i><span>④ 奶类·豆坚果</span></span>
+        <span class="lg"><i class="sw" style="background:#6A5243"></i><span>⑤ 油·盐</span></span>
+        <span class="lg"><i class="sw" style="background:#DED9CD"></i><span>低于下限（吃不够）</span></span>
+        <span class="lg"><i class="sw" style="background:linear-gradient(90deg,#F6C9C2,#BE3A2C)"></i><span>超出上限（粉→红）</span></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    注：推荐量区间适用于 1600~2400 kcal 能量需要量水平的成年人；粉→红渐变为超出上限（长度示意，非定量）。饮水 1500~1700 ml 不以克计，未列入。数据来源：中国营养学会《中国居民膳食宝塔（2022）》。图表：以 Tableau 同源数据制作的可交互网页版。
+  </footer>
+</div>
+<div id="tip"></div>
+
+<script>
+const XMAX = 780;
+
+const LAYERS = {
+  grain:{title:"① 谷薯类", color:"#C0862A", rows:[
+    ["谷类","200~300 g","200~300"],
+    ["薯类","50~100 g","50~100"]],
+    tip:"膳食能量的主要来源，全谷物和杂豆建议 50~150 g，薯类 50~100 g。"},
+  veg:{title:"② 蔬菜水果", color:"#5C8A48", rows:[
+    ["蔬菜","300~500 g","300~500"],
+    ["水果","200~350 g","200~350"]],
+    tip:"蔬菜深色蔬菜应占一半以上；果汁不能代替鲜果。"},
+  meat:{title:"③ 动物性食物", color:"#AF4436", rows:[
+    ["肉蛋水产","120~200 g","120~200"]],
+    tip:"畜禽肉 40~75 g、水产品 40~75 g、蛋类 40~50 g 合计约 120~200 g。"},
+  milk:{title:"④ 奶类·豆坚果", color:"#BE9E66", rows:[
+    ["奶类","300~500 g","300~500"],
+    ["大豆坚果","25~35 g","25~35"]],
+    tip:"奶类 300~500 g 补钙；大豆与坚果合计 25~35 g，坚果约每天一小把。"},
+  oil:{title:"⑤ 油·盐", color:"#6A5243", rows:[
+    ["油","25~30 g","25~30"],
+    ["盐","< 5 g","&lt; 5"]],
+    tip:"烹调油 25~30 g，食盐不超过 5 g；油盐是塔尖，用量最少。"}
+};
+
+const ROWS = [
+  {name:"谷类",   low:200, high:300, over:45,  layer:"grain", label:"200~300 g"},
+  {name:"薯类",   low:50,  high:100, over:45,  layer:"grain", label:"50~100 g"},
+  {name:"蔬菜",   low:300, high:500, over:90,  layer:"veg",   label:"300~500 g"},
+  {name:"水果",   low:200, high:350, over:68,  layer:"veg",   label:"200~350 g"},
+  {name:"肉蛋水产",low:120, high:200, over:36, layer:"meat",  label:"120~200 g"},
+  {name:"奶类",   low:300, high:500, over:90,  layer:"milk",  label:"300~500 g"},
+  {name:"大豆坚果",low:25,  high:35,  over:16,  layer:"milk",  label:"25~35 g"},
+  {name:"油",     low:25,  high:30,  over:14,  layer:"oil",   label:"25~30 g"},
+  {name:"盐",     low:0,   high:5,   over:22,  layer:"oil",   label:"&lt; 5 g"}
+];
+
+const pct = v => (v / XMAX * 100).toFixed(3);
+
+document.getElementById("rows").innerHTML = ROWS.map(r => `
+  <div class="row" data-layer="${r.layer}">
+    <span class="rname">${r.name}</span>
+    <span class="track">
+      ${r.low > 0 ? `<i class="seg low" style="width:${pct(r.low)}%"></i>` : ""}
+      <i class="seg" style="width:${pct(r.high - r.low)}%;min-width:5px;background:${LAYERS[r.layer].color}"></i>
+      <i class="seg over" style="width:${pct(r.over)}%"></i>
+    </span>
+    <span class="rval">${r.label}</span>
+  </div>`).join("");
+
+document.getElementById("axline").innerHTML =
+  [0,100,200,300,400,500,600,700].map(t =>
+    `<i class="tk" style="left:${pct(t)}%"><span>${t}</span></i>`).join("") +
+  `<i class="axunit">克 / 天</i>`;
+
+/* ===== 悬停提示 + 双图联动 ===== */
+const tip = document.getElementById("tip");
+let pinned = null, cursor = {x:0, y:0};
+
+function tipHTML(key){
+  const L = LAYERS[key];
+  return `<div class="t1" style="color:${L.color}">${L.title}<em>每日标准量</em></div>
+    <div class="kv">${L.rows.map(r => `<div><b>${r[0]}</b><i>${r[1]}</i></div>`).join("")}</div>
+    <div class="tt">${L.tip}</div>`;
+}
+
+function place(){
+  const pad = 16, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = cursor.x + 18, y = cursor.y + 16;
+  if (x + w + pad > innerWidth) x = cursor.x - w - 18;
+  if (y + h + pad > innerHeight) y = cursor.y - h - 16;
+  tip.style.left = Math.max(pad, x) + "px";
+  tip.style.top  = Math.max(pad, y) + "px";
+}
+
+function activate(key){
+  document.body.dataset.active = key;
+  document.querySelectorAll(".tw,.row").forEach(el => {
+    el.classList.toggle("hl", el.dataset.layer === key);
+  });
+}
+
+function clearActive(){
+  delete document.body.dataset.active;
+  document.querySelectorAll(".hl").forEach(el => el.classList.remove("hl"));
+}
+
+function show(key){
+  tip.innerHTML = tipHTML(key);
+  tip.classList.add("on");
+  place();
+  activate(key);
+}
+
+function hide(key){
+  if (!pinned) { tip.classList.remove("on"); clearActive(); }
+  else if (pinned !== key) { show(pinned); }
+}
+
+document.querySelectorAll(".tw,.row").forEach(el => {
+  const key = el.dataset.layer;
+  el.addEventListener("mouseenter", e => {
+    if (pinned) return;
+    cursor = {x:e.clientX, y:e.clientY};
+    show(key);
+  });
+  el.addEventListener("mousemove", e => {
+    cursor = {x:e.clientX, y:e.clientY};
+    if (tip.classList.contains("on")) place();
+  });
+  el.addEventListener("mouseleave", () => hide(key));
+  el.addEventListener("click", e => {
+    e.stopPropagation();
+    if (pinned === key) { pinned = null; tip.classList.remove("on"); clearActive(); return; }
+    pinned = key;
+    cursor = {x:e.clientX, y:e.clientY};
+    show(key);
+  });
+});
+
+document.addEventListener("click", () => {
+  if (!pinned) return;
+  pinned = null; tip.classList.remove("on"); clearActive();
+});
+window.addEventListener("scroll", () => { if (tip.classList.contains("on")) place(); });
+</script>
+</body>
+</html>
