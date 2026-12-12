@@ -1,0 +1,830 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20263.26.1120.1648                               -->
+<workbook _.fcp.WorkbookFingerprinting.true...author-id='fc21ebc1bb280620501acd0b5d7187ec3b5903170f2877b7c12902c903f2be7d' _.fcp.WorkbookFingerprinting.true...creator-author-id='fc21ebc1bb280620501acd0b5d7187ec3b5903170f2877b7c12902c903f2be7d' _.fcp.WorkbookFingerprinting.true...creator-license-type='free' _.fcp.WorkbookFingerprinting.true...creator-machine-id='8bc5424b9b47d1c26d1d55c64f3b12825da28f3152daac31fbac36dfb7fba9e3' _.fcp.WorkbookFingerprinting.true...license-type='free' _.fcp.WorkbookFingerprinting.true...machine-id='8bc5424b9b47d1c26d1d55c64f3b12825da28f3152daac31fbac36dfb7fba9e3' original-version='18.1' source-build='2026.3.2 (20263.26.1120.1648)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <_.fcp.WorkbookFingerprinting.true...WorkbookFingerprinting />
+    <ZoneFriendlyName />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='膳食宝塔仪表盘_豆包' inline='true' name='federated.069c0551ahe7hw1c6avhs13tkd7e' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='膳食宝塔仪表盘_豆包' name='excel-direct.1exeh760fbkr56123pzhe17zua0j'>
+            <connection class='excel-direct' cleaning='no' compat='no' dataRefreshTime='' filename='C:/Users/Administrator/Desktop/tableau作图/膳食宝塔仪表盘_数据_豆包.xlsx' interpretationMode='0' password='' server='' validate='no' />
+          </named-connection>
+        </named-connections>
+        <relation connection='excel-direct.1exeh760fbkr56123pzhe17zua0j' name='数据' table='[数据$]' type='table'>
+          <columns gridOrigin='A1:K81:no:A1:K81:0' header='yes' outcome='6'>
+            <column datatype='string' name='图' ordinal='0' />
+            <column datatype='string' name='组' ordinal='1' />
+            <column datatype='string' name='颜色键' ordinal='2' />
+            <column datatype='string' name='标签' ordinal='3' />
+            <column datatype='string' name='食物' ordinal='4' />
+            <column datatype='integer' name='点序' ordinal='5' />
+            <column datatype='real' name='横坐标' ordinal='6' />
+            <column datatype='real' name='每日摄入量（克）' ordinal='7' />
+            <column datatype='real' name='层级高度' ordinal='8' />
+            <column datatype='string' name='推荐量' ordinal='9' />
+            <column datatype='string' name='数据来源' ordinal='10' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[数据]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>2</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:K81:no:A1:K81:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>6</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>图</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[图]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>图</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LZH_RCN_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>组</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[组]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>组</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LZH_RCN_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>颜色键</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[颜色键]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>颜色键</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LZH_RCN_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>标签</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[标签]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>标签</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LZH_RCN_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>食物</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[食物]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>食物</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LZH_RCN_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>点序</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[点序]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>点序</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>横坐标</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[横坐标]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>横坐标</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>每日摄入量（克）</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[每日摄入量（克）]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>每日摄入量（克）</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>层级高度</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[层级高度]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>层级高度</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>推荐量</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[推荐量]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>推荐量</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LZH_RCN_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>数据来源</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[数据来源]</local-name>
+            <parent-name>[数据]</parent-name>
+            <remote-alias>数据来源</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LZH_RCN_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[宝塔_75627D41D3494B97B62A4778E92DE468]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='数据' datatype='table' name='[__tableau_internal_object_id__].[宝塔_75627D41D3494B97B62A4778E92DE468]' role='measure' type='quantitative' />
+      <column datatype='string' name='[颜色键]' role='dimension' type='nominal' />
+      <column-instance column='[颜色键]' derivation='None' name='[none:颜色键:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:颜色键:nk]' type='palette'>
+            <map to='#6e9457'>
+              <bucket>&quot;7 蔬菜水果&quot;</bucket>
+            </map>
+            <map to='#6f6055'>
+              <bucket>&quot;4 油·盐&quot;</bucket>
+            </map>
+            <map to='#b4553f'>
+              <bucket>&quot;6 动物性食物&quot;</bucket>
+            </map>
+            <map to='#be3a2c'>
+              <bucket>&quot;1 严重超出&quot;</bucket>
+            </map>
+            <map to='#c08a2e'>
+              <bucket>&quot;8 谷薯类&quot;</bucket>
+            </map>
+            <map to='#c9a96b'>
+              <bucket>&quot;5 奶类·豆坚果&quot;</bucket>
+            </map>
+            <map to='#dcd8ce'>
+              <bucket>&quot;9 低于下限&quot;</bucket>
+            </map>
+            <map to='#e4887a'>
+              <bucket>&quot;2 中度超出&quot;</bucket>
+            </map>
+            <map to='#f6c9c2'>
+              <bucket>&quot;3 轻度超出&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;中国&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='数据' id='宝塔_75627D41D3494B97B62A4778E92DE468'>
+            <properties context=''>
+              <relation connection='excel-direct.1exeh760fbkr56123pzhe17zua0j' name='数据' table='[数据$]' type='table'>
+                <columns gridOrigin='A1:K81:no:A1:K81:0' header='yes' outcome='6'>
+                  <column datatype='string' name='图' ordinal='0' />
+                  <column datatype='string' name='组' ordinal='1' />
+                  <column datatype='string' name='颜色键' ordinal='2' />
+                  <column datatype='string' name='标签' ordinal='3' />
+                  <column datatype='string' name='食物' ordinal='4' />
+                  <column datatype='integer' name='点序' ordinal='5' />
+                  <column datatype='real' name='横坐标' ordinal='6' />
+                  <column datatype='real' name='每日摄入量（克）' ordinal='7' />
+                  <column datatype='real' name='层级高度' ordinal='8' />
+                  <column datatype='string' name='推荐量' ordinal='9' />
+                  <column datatype='string' name='数据来源' ordinal='10' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='按膳食层高亮' name='[Action_2F46CC5D6F504611A0CC33B57B273032]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='膳食宝塔仪表盘' type='sheet' />
+      <command command='tsc:brush'>
+        <param name='field-captions' value='颜色键' />
+        <param name='target' value='膳食宝塔仪表盘' />
+      </command>
+    </action>
+  </actions>
+  <worksheets>
+    <worksheet name='膳食宝塔'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>一、结构：中国居民膳食宝塔（2022）</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run>宝塔五层，自下而上依次为谷薯类、蔬菜水果、动物性食物、奶类大豆坚果、油盐；层越靠上，每日推荐量越小。</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='膳食宝塔仪表盘_豆包' name='federated.069c0551ahe7hw1c6avhs13tkd7e' />
+          </datasources>
+          <datasource-dependencies datasource='federated.069c0551ahe7hw1c6avhs13tkd7e'>
+            <column-instance column='[图]' derivation='None' name='[none:图:nk]' pivot='key' type='nominal' />
+            <column-instance column='[层级高度]' derivation='None' name='[none:层级高度:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[标签]' derivation='None' name='[none:标签:nk]' pivot='key' type='nominal' />
+            <column-instance column='[横坐标]' derivation='None' name='[none:横坐标:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[组]' derivation='None' name='[none:组:nk]' pivot='key' type='nominal' />
+            <column-instance column='[颜色键]' derivation='None' name='[none:颜色键:nk]' pivot='key' type='nominal' />
+            <column datatype='string' name='[图]' role='dimension' type='nominal' />
+            <column datatype='real' name='[层级高度]' role='measure' type='quantitative' />
+            <column datatype='string' name='[标签]' role='dimension' type='nominal' />
+            <column datatype='real' name='[横坐标]' role='measure' type='quantitative' />
+            <column datatype='string' name='[组]' role='dimension' type='nominal' />
+            <column datatype='string' name='[颜色键]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:图:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:图:nk]' member='&quot;宝塔&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:图:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' field='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:横坐标:qk]' value='false' />
+            <format attr='display' field='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:层级高度:qk]' value='false' />
+            <encoding attr='space' class='0' field='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:横坐标:qk]' field-type='quantitative' max='6.0400761740619533' min='-7.8159049799577511' range-type='fixed' scope='cols' type='space' />
+            <encoding attr='space' class='0' field='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:层级高度:qk]' field-type='quantitative' max='5.4564780266516744' min='-1.4576565692041568' range-type='fixed' scope='rows' type='space' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Polygon' />
+            <encodings>
+              <color column='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:颜色键:nk]' />
+              <lod column='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:组:nk]' />
+              <lod column='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:标签:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:层级高度:qk]</rows>
+        <cols>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:横坐标:qk]</cols>
+      </table>
+      <simple-id uuid='{00D66A73-04B1-4808-8E24-1DD798B5FF72}' />
+    </worksheet>
+    <worksheet name='达标标尺'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>二、克数：九类食物的每日达标区间</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run>同一套标准摊平成标尺：同色段＝推荐区间，灰色段＝低于下限，浅粉段＝超出上限（长度仅作示意）。</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='膳食宝塔仪表盘_豆包' name='federated.069c0551ahe7hw1c6avhs13tkd7e' />
+          </datasources>
+          <datasource-dependencies datasource='federated.069c0551ahe7hw1c6avhs13tkd7e'>
+            <column-instance column='[图]' derivation='None' name='[none:图:nk]' pivot='key' type='nominal' />
+            <column-instance column='[颜色键]' derivation='None' name='[none:颜色键:nk]' pivot='key' type='nominal' />
+            <column-instance column='[食物]' derivation='None' name='[none:食物:nk]' pivot='key' type='nominal' />
+            <column-instance column='[横坐标]' derivation='Sum' name='[sum:横坐标:qk]' pivot='key' type='quantitative' />
+            <column datatype='string' name='[图]' role='dimension' type='nominal' />
+            <column datatype='real' name='[横坐标]' role='measure' type='quantitative' />
+            <column datatype='string' name='[颜色键]' role='dimension' type='nominal' />
+            <column datatype='string' name='[食物]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:图:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:图:nk]' member='&quot;标尺&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:图:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.069c0551ahe7hw1c6avhs13tkd7e].[sum:横坐标:qk]' field-type='quantitative' max='823.15745571641423' min='-170.23682137297595' range-type='fixed' scope='cols' type='space' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:颜色键:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:食物:nk]</rows>
+        <cols>[federated.069c0551ahe7hw1c6avhs13tkd7e].[sum:横坐标:qk]</cols>
+      </table>
+      <simple-id uuid='{40ABBC3E-36C6-4BF4-8150-C3F55FB52F1B}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='膳食宝塔仪表盘'>
+      <layout-options export-center-horz='true' export-center-vert='true' export-orientation='landscape'>
+        <title>
+          <formatted-text>
+            <run>中国居民膳食宝塔 · 每日达标标尺</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <style>
+        <style-rule element='dash-container'>
+          <format attr='background-color' value='#FBF8F2' />
+        </style-rule>
+      </style>
+      <size maxheight='860' maxwidth='1400' minheight='860' minwidth='1400' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='2' param='vert' type-v2='layout-flow' w='100000' x='0' y='0'>
+            <zone h='3953' id='3' type-v2='title' w='100000' x='0' y='0' />
+            <zone h='7558' id='4' type-v2='text' w='100000' x='0' y='3953'>
+              <formatted-text>
+                <run fontalignment='0' fontcolor='#8b5e2b' fontsize='15'>“五谷为养，五果为助，五畜为益，五菜为充。”</run>
+                <run fontalignment='0' fontcolor='#9a7b4f' fontsize='11'>——《黄帝内经·素问·脏气法时论》</run>
+                <run fontalignment='0' fontcolor='#5f5b54' fontsize='11'>左图看结构：中餐以谷物为根基，五层由下而上收窄，越靠上越该少吃。右图看克数：同一套标准摊平成标尺，色段即每日推荐区间，灰色为吃不够，粉到红渐变为吃过头。点选任一色块，两图同步高亮同一类食物。</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-color' value='#444444' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+                <format attr='background-color' value='#fff6e8' />
+              </zone-style>
+            </zone>
+            <zone h='80231' id='5' param='horz' type-v2='layout-flow' w='100000' x='0' y='11511'>
+              <zone h='80231' id='6' name='膳食宝塔' w='45000' x='0' y='11511'>
+                <layout-cache minheight='143' minwidth='100' type-h='scalable' type-w='scalable' />
+              </zone>
+              <zone h='80231' id='7' name='达标标尺' w='55000' x='45000' y='11511'>
+                <layout-cache cell-count-h='9' minwidth='240' non-cell-size-h='118' type-h='cell' type-w='scalable' />
+              </zone>
+            </zone>
+            <zone friendly-name='Color Legend' h='4419' id='8' leg-item-layout='horz' name='达标标尺' pane-specification-id='0' param='[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:颜色键:nk]' type-v2='color' w='100000' x='0' y='91742' />
+            <zone h='3837' id='9' type-v2='text' w='100000' x='0' y='96161'>
+              <formatted-text>
+                <run fontalignment='0' fontcolor='#8a857b' fontsize='9'>数据来源：中国营养学会《中国居民膳食宝塔（2022）》，适用于 1600~2400 kcal 能量需要量水平的成年人。饮水 1500~1700 ml 不以克计，未列入。图表：Tableau · 数据：膳食宝塔仪表盘_豆包.xlsx</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-color' value='#444444' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{04CDB20C-1EA8-45C8-A27D-52408252C406}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='48'>
+    <window class='dashboard' maximized='true' name='膳食宝塔仪表盘'>
+      <viewpoints>
+        <viewpoint name='膳食宝塔'>
+          <zoom type='entire-view' />
+          <selection-collection>
+            <tuple-selection>
+              <tuple-reference>
+                <tuple-descriptor>
+                  <pane-descriptor>
+                    <x-fields>
+                      <field>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:横坐标:qk]</field>
+                    </x-fields>
+                    <y-fields>
+                      <field>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:层级高度:qk]</field>
+                    </y-fields>
+                  </pane-descriptor>
+                  <columns>
+                    <field>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:层级高度:qk]</field>
+                    <field>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:标签:nk]</field>
+                    <field>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:横坐标:qk]</field>
+                    <field>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:组:nk]</field>
+                    <field>[federated.069c0551ahe7hw1c6avhs13tkd7e].[none:颜色键:nk]</field>
+                  </columns>
+                </tuple-descriptor>
+                <tuple>
+                  <value>1.03</value>
+                  <value>&quot;② 蔬菜水果  菜 300~500 g / 果 200~350 g&quot;</value>
+                  <value>4.2000000000000002</value>
+                  <value>&quot;7 蔬菜水果&quot;</value>
+                  <value>&quot;7 蔬菜水果&quot;</value>
+                </tuple>
+              </tuple-reference>
+            </tuple-selection>
+          </selection-collection>
+        </viewpoint>
+        <viewpoint name='达标标尺'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='6' />
+      <simple-id uuid='{A108D095-0CDB-4EC2-8299-9BDE869F1F68}' />
+    </window>
+    <window class='worksheet' name='膳食宝塔'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='bottom'>
+          <strip size='2147483647'>
+            <card type='caption' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{82CE03EA-08E5-433F-9688-AC2B1031F4BA}' />
+    </window>
+    <window class='worksheet' name='达标标尺'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='bottom'>
+          <strip size='2147483647'>
+            <card type='caption' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{E7F3C4C2-788F-4CC3-B601-C15BED97B82C}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='192' name='膳食宝塔仪表盘' width='192'>
+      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
+    </thumbnail>
+  </thumbnails>
+</workbook>
